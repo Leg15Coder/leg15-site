@@ -1,0 +1,177 @@
+name: Sync Notes & Deploy Site
+
+on:
+  push:
+    branches:
+      - main
+  repository_dispatch:
+    types:
+      - notes-updated
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-leg15-site
+  cancel-in-progress: false
+
+jobs:
+  sync-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check for notes updates in Digital-garden
+        id: sync_manifest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/update-notes-manifest.mjs
+          if git diff --quiet src/data/notes.json; then
+            echo "notes_changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "notes_changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Skip scheduled deploy when no notes changed
+        if: github.event_name == 'schedule' && steps.sync_manifest.outputs.notes_changed == 'false'
+        run: echo "No changes detected in Digital-garden notes. Skipping build and deploy."
+
+      - name: Commit updated notes manifest
+        if: steps.sync_manifest.outputs.notes_changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/data/notes.json
+          git commit -m "chore(notes): sync manifest from Digital-garden [skip ci]"
+          git push origin HEAD:main
+
+      - name: Build static site
+        if: github.event_name != 'schedule' || steps.sync_manifest.outputs.notes_changed == 'true'
+        run: npm run build
+
+      - name: Run unit tests
+        if: github.event_name != 'schedule' || steps.sync_manifest.outputs.notes_changed == 'true'
+        run: npm test
+
+      - name: Deploy static site and sync changed PDFs
+        if: github.event_name != 'schedule' || steps.sync_manifest.outputs.notes_changed == 'true'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_USER" ] || [ -z "$DEPLOY_SSH_KEY" ]; then
+            echo "Missing required deploy secrets."
+            exit 1
+          fi
+
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          tar -czf /tmp/leg15-site-dist.tar.gz -C dist .
+
+          scp -o BatchMode=yes -o StrictHostKeyChecking=accept-new -i ~/.ssh/deploy_key \
+            /tmp/leg15-site-dist.tar.gz src/data/notes.json \
+            "${DEPLOY_USER}@${DEPLOY_HOST}:/tmp/"
+
+          ssh -n -o BatchMode=yes -o StrictHostKeyChecking=accept-new -i ~/.ssh/deploy_key \
+            "${DEPLOY_USER}@${DEPLOY_HOST}" bash -s <<'REMOTE'
+          set -euo pipefail
+          mkdir -p /var/www/html /var/www/html/notes
+          tar -xzf /tmp/leg15-site-dist.tar.gz -C /var/www/html
+
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.parse
+          import urllib.request
+
+          notes_dir = '/var/www/html/notes'
+          sha_cache_path = os.path.join(notes_dir, '.manifest-sha.json')
+
+          with open('/tmp/notes.json', 'r', encoding='utf-8') as f:
+              notes = json.load(f)
+
+          old_shas = {}
+          if os.path.exists(sha_cache_path):
+              try:
+                  with open(sha_cache_path, 'r', encoding='utf-8') as f:
+                      old_shas = json.load(f)
+              except Exception:
+                  old_shas = {}
+
+          base = (
+              'https://raw.githubusercontent.com/Leg15Coder/Digital-garden/master/'
+              + urllib.parse.quote('Полные конспекты курсов')
+          )
+
+          expected_files = set()
+          new_shas = {}
+          for item in notes:
+              slug = item['slug']
+              pdf_name = f'{slug}.pdf'
+              expected_files.add(pdf_name)
+              out_path = os.path.join(notes_dir, pdf_name)
+              sha = item.get('sha', '')
+              new_shas[slug] = sha
+
+              if os.path.exists(out_path) and sha and old_shas.get(slug) == sha:
+                  print(f'skip unchanged: {pdf_name}')
+                  continue
+
+              url = base + '/' + urllib.parse.quote(item['filename'])
+              req = urllib.request.Request(url, headers={'User-Agent': 'leg15-site-ci'})
+              tmp_path = out_path + '.tmp'
+              with urllib.request.urlopen(req, timeout=60) as resp, open(tmp_path, 'wb') as wf:
+                  wf.write(resp.read())
+              os.replace(tmp_path, out_path)
+              print(f'synced: {pdf_name} ({os.path.getsize(out_path)} bytes)')
+
+          for fname in os.listdir(notes_dir):
+              if fname.endswith('.pdf') and fname not in expected_files:
+                  os.remove(os.path.join(notes_dir, fname))
+                  print(f'removed stale: {fname}')
+
+          with open(sha_cache_path, 'w', encoding='utf-8') as f:
+              json.dump(new_shas, f, indent=2)
+              f.write('\n')
+          PY
+
+          rm -f /tmp/leg15-site-dist.tar.gz /tmp/notes.json
+          REMOTE
+
+          rm -f ~/.ssh/deploy_key /tmp/leg15-site-dist.tar.gz
+
+      - name: Purge Cloudflare cache (optional)
+        if: (github.event_name != 'schedule' || steps.sync_manifest.outputs.notes_changed == 'true')
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+        run: |
+          if [ -z "$CF_API_TOKEN" ] || [ -z "$CF_ZONE_ID" ]; then
+            echo "Cloudflare secrets not configured; skipping cache purge."
+            exit 0
+          fi
+          curl -fsSL -X POST \
+            "https://api.cloudflare.com/client/v4/zones/${CF_ZONE_ID}/purge_cache" \
+            -H "Authorization: Bearer ${CF_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}' >/dev/null
+          echo "Cloudflare cache purged."

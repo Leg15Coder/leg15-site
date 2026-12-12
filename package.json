@@ -1,0 +1,16 @@
+{
+  "name": "leg15-site",
+  "version": "2.0.0",
+  "private": false,
+  "description": "Personal digital business card for Dmitry Ryazhskikh (www.leg15.com)",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "sync:manifest": "node scripts/update-notes-manifest.mjs",
+    "sync:notes": "node scripts/sync-notes.mjs",
+    "test": "node --test tests/unit/build.test.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

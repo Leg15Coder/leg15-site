@@ -1,0 +1,145 @@
+[
+  {
+    "slug": "intro-to-ml",
+    "category": "ml",
+    "titleRu": "Введение в МО",
+    "titleEn": "Introduction to Machine Learning",
+    "descRu": "Базовые алгоритмы машинного обучения, линейные и ансамблевые модели, валидация, градиентный бустинг и нейросети.",
+    "descEn": "Core ML algorithms, linear and ensemble models, validation, gradient boosting, and neural networks.",
+    "filename": "Введение в МО.pdf",
+    "sizeBytes": 9067438,
+    "sha": "b12ecf7900fab6d3c86ac4f3045d0a3e6cb3e896"
+  },
+  {
+    "slug": "algorithms-and-ds",
+    "category": "cs",
+    "titleRu": "Алгоритмы и Структуры Данных",
+    "titleEn": "Algorithms & Data Structures",
+    "descRu": "Асимптотика, сортировки, деревья, графы, потоки, строки и динамическое программирование.",
+    "descEn": "Asymptotics, sorting, trees, graphs, network flows, string algorithms, and dynamic programming.",
+    "filename": "Алгоритмы и Структуры Данных.pdf",
+    "sizeBytes": 3652567,
+    "sha": "423a518c841ae93180d82a5b7fc5997b806c81cd"
+  },
+  {
+    "slug": "concurrent-synchronization",
+    "category": "cs",
+    "titleRu": "Теория и практика многопоточной синхронизации",
+    "titleEn": "Multithreaded Synchronization Theory & Practice",
+    "descRu": "Модели памяти, lock-free структуры данных, примитивы синхронизации и доказательства корректности.",
+    "descEn": "Memory models, lock-free data structures, synchronization primitives, and correctness proofs.",
+    "filename": "Теория и практика многопоточной синхронизации.pdf",
+    "sizeBytes": 18903604,
+    "sha": "f5ea8db53c9b134b3839ffe8d34be4975e2f0ae6"
+  },
+  {
+    "slug": "formal-languages",
+    "category": "cs",
+    "titleRu": "Теория формальных языков",
+    "titleEn": "Formal Languages & Automata Theory",
+    "descRu": "Конечные автоматы, регулярные выражения, контекстно-свободные грамматики, машины Тьюринга и разрешимость.",
+    "descEn": "Finite automata, regular expressions, context-free grammars, Turing machines, and decidability.",
+    "filename": "Теория формальных языков.pdf",
+    "sizeBytes": 1415692,
+    "sha": "f948f166d8c8817bdad2ed297b99c0f4713ab8a5"
+  },
+  {
+    "slug": "optimization-methods",
+    "category": "math",
+    "titleRu": "Методы оптимизации",
+    "titleEn": "Optimization Methods",
+    "descRu": "Выпуклая оптимизация, градиентные и субградиентные методы, условия ККТ и двойственность.",
+    "descEn": "Convex optimization, gradient and subgradient methods, KKT conditions, and duality.",
+    "filename": "Методы оптимизации.pdf",
+    "sizeBytes": 1874821,
+    "sha": "8e89f50ff35cfa3a54c604a0c6440f9078c7ee20"
+  },
+  {
+    "slug": "probability-theory",
+    "category": "math",
+    "titleRu": "Теория вероятностей",
+    "titleEn": "Probability Theory",
+    "descRu": "Аксиоматика Колмогорова, случайные величины, предельные теоремы, условные ожидания и цепи Маркова.",
+    "descEn": "Kolmogorov axioms, random variables, limit theorems, conditional expectations, and Markov chains.",
+    "filename": "Теория вероятностей.pdf",
+    "sizeBytes": 1658395,
+    "sha": "a2b6e17aa86c7110f25443686c3677008617ffe8"
+  },
+  {
+    "slug": "mathematical-statistics",
+    "category": "math",
+    "titleRu": "Математическая статистика",
+    "titleEn": "Mathematical Statistics",
+    "descRu": "Точечное и интервальное оценивание, метод максимального правдоподобия, проверка гипотез.",
+    "descEn": "Point and interval estimation, maximum likelihood, and hypothesis testing.",
+    "filename": "Математическая статистика.pdf",
+    "sizeBytes": 482435,
+    "sha": "6ebdfd2523976e085b56465b168ccee523bc306e"
+  },
+  {
+    "slug": "multivariate-analysis",
+    "category": "math",
+    "titleRu": "Многомерный анализ",
+    "titleEn": "Multivariable Calculus",
+    "descRu": "Дифференциальное и интегральное исчисление функций многих переменных, теоремы о неявной функции и Стокса.",
+    "descEn": "Multivariable differential and integral calculus, implicit function theorem, and Stokes' theorem.",
+    "filename": "Многомерный анализ.pdf",
+    "sizeBytes": 2761016,
+    "sha": "600fa8ac7949a7170f5e7ac0a1524c2f13f0f3bb"
+  },
+  {
+    "slug": "harmonic-analysis",
+    "category": "math",
+    "titleRu": "Гармонический анализ",
+    "titleEn": "Harmonic Analysis",
+    "descRu": "Ряды и преобразование Фурье, гильбертовы пространства, сходимость и спектральные разложения.",
+    "descEn": "Fourier series and transforms, Hilbert spaces, convergence, and spectral decompositions.",
+    "filename": "Гармонический анализ.pdf",
+    "sizeBytes": 710637,
+    "sha": "779285f198ad2c397112f62ac073f56493d8c61b"
+  },
+  {
+    "slug": "measure-theory",
+    "category": "math",
+    "titleRu": "Теория меры",
+    "titleEn": "Measure Theory",
+    "descRu": "Сигма-алгебры, мера Лебега, измеримые функции, интеграл Лебега и теоремы о сходимости.",
+    "descEn": "Sigma-algebras, Lebesgue measure, measurable functions, Lebesgue integral, and convergence theorems.",
+    "filename": "Теория меры.pdf",
+    "sizeBytes": 1668295,
+    "sha": "5bac9e07654f5f28bbd8c3415e50d3dcbb788a11"
+  },
+  {
+    "slug": "differential-equations",
+    "category": "math",
+    "titleRu": "Элементы дифференциальных уравнений",
+    "titleEn": "Differential Equations",
+    "descRu": "Обыкновенные дифференциальные уравнения, линейные системы, устойчивость по Ляпунову и фазовые портреты.",
+    "descEn": "Ordinary differential equations, linear systems, Lyapunov stability, and phase portraits.",
+    "filename": "Элементы дифференциальных уравнений.pdf",
+    "sizeBytes": 3603882,
+    "sha": "a8c752ef21dfb985d24175976936c52e56c9f04b"
+  },
+  {
+    "slug": "mathematical-logic",
+    "category": "math",
+    "titleRu": "Математическая логика",
+    "titleEn": "Mathematical Logic",
+    "descRu": "Исчисление высказываний и предикатов, теоремы Гёделя о полноте и неполноте, разрешимость теорий.",
+    "descEn": "Propositional and predicate calculus, Godel's completeness and incompleteness theorems.",
+    "filename": "Математическая логика.pdf",
+    "sizeBytes": 887414,
+    "sha": "f246a00ccce76de07af141b9a242ef0c18181be3"
+  },
+  {
+    "slug": "state-exam-summary",
+    "category": "math",
+    "titleRu": "Конспект к ГОСЭКЗАМЕНУ (укороченная версия)",
+    "titleEn": "State Exam Summary (Concise)",
+    "descRu": "Сжатое повторение ключевых определений, формул и теорем базовых математических курсов.",
+    "descEn": "Concise review of key definitions, formulas, and theorems across core math courses.",
+    "filename": "Конспект к ГОСЭКЗАМЕНУ (укороченная версия).pdf",
+    "sizeBytes": 1864689,
+    "sha": "d7528fd023629fab93447fbc0077a5973dc41152"
+  }
+]

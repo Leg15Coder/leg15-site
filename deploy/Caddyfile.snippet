@@ -1,0 +1,13 @@
+leg15.com, www.leg15.com {
+	root * /var/www/html
+	encode gzip zstd
+	file_server
+
+	handle_errors {
+		@notfound expression {http.error.status_code} == 404
+		handle @notfound {
+			rewrite * /404.html
+			file_server
+		}
+	}
+}
