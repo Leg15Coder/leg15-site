@@ -233,12 +233,36 @@
     }
   });
 
-  /* 4. Course Notes Filter */
+  /* 4. Course Notes Filter & Search */
   const noteButtons = document.querySelectorAll('.note-filter-btn[data-note-filter]');
   const noteCards = document.querySelectorAll('#notes-grid [data-note-category]');
+  const notesSearch = document.getElementById('notes-search');
+  const notesEmpty = document.getElementById('notes-empty');
+  let activeNoteCategory = 'all';
+
+  function applyNotesFilter() {
+    if (!noteCards.length) return;
+    const query = (notesSearch?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    noteCards.forEach((card) => {
+      const cardCat = card.getAttribute('data-note-category');
+      const searchText = card.getAttribute('data-note-search') || '';
+      const matchesCat = activeNoteCategory === 'all' || cardCat === activeNoteCategory;
+      const matchesSearch = !query || searchText.includes(query);
+      const visible = matchesCat && matchesSearch;
+      card.classList.toggle('hidden', !visible);
+      if (visible) visibleCount += 1;
+    });
+
+    if (notesEmpty) {
+      notesEmpty.classList.toggle('hidden', visibleCount > 0);
+    }
+  }
+
   noteButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const cat = btn.getAttribute('data-note-filter');
+      activeNoteCategory = btn.getAttribute('data-note-filter') || 'all';
       noteButtons.forEach((b) => {
         b.className =
           'note-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-400 hover:text-white';
@@ -246,13 +270,11 @@
       btn.className =
         'note-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all bg-emerald-600 text-white shadow-lg shadow-emerald-600/25';
 
-      noteCards.forEach((card) => {
-        const cardCat = card.getAttribute('data-note-category');
-        const visible = cat === 'all' || cardCat === cat;
-        card.classList.toggle('hidden', !visible);
-      });
+      applyNotesFilter();
     });
   });
+
+  notesSearch?.addEventListener('input', applyNotesFilter);
 
   /* 5. Interactive Skills Orbs + Physics */
   let skillsRafId = 0;

@@ -40,6 +40,8 @@ export const contentByLang = {
     locale: 'ru_RU',
     canonicalPath: '/',
     altPath: '/en/',
+    notesPath: '/notes/',
+    notesAltPath: '/en/notes/',
     altLabel: 'EN',
     altAriaLabel: 'Switch to English version',
     ogImage: `${SITE_URL}/og-ru.png`,
@@ -58,11 +60,11 @@ export const contentByLang = {
     emailLabel: 'Gmail',
     copiedTitle: 'Скопировано в буфер!',
     nav: [
-      { id: 'roadmap', label: 'Путь' },
-      { id: 'notes', label: 'Конспекты' },
-      { id: 'skills', label: 'Навыки' },
-      { id: 'interests', label: 'Интересы' },
-      { id: 'telegram', label: 'Блог' }
+      { href: '#roadmap', label: 'Путь' },
+      { href: '#skills', label: 'Навыки' },
+      { href: '#interests', label: 'Интересы' },
+      { href: '#telegram', label: 'Блог' },
+      { href: '/notes/', label: 'Конспекты', isPage: true }
     ],
     scrollCueAria: 'Перейти к хронологии',
     roadmap: {
@@ -218,6 +220,20 @@ export const contentByLang = {
         }
       ]
     },
+    notesTeaser: {
+      eyebrow: 'Digital Garden',
+      title: 'Конспекты курсов МФТИ',
+      description: 'Полные PDF-конспекты по математике, ML и CS вынесены на отдельную вкладку.',
+      ctaLabel: 'Открыть вкладку'
+    },
+    notesPage: {
+      metaTitle: 'Конспекты курсов МФТИ - Дмитрий Ряжских',
+      metaDescription:
+        'Полные PDF-конспекты курсов МФТИ по математике, машинному обучению и Computer Science из репозитория Digital-garden.',
+      backToHomeLabel: 'На главную',
+      searchPlaceholder: 'Поиск по названию или теме...',
+      emptyLabel: 'По выбранному фильтру конспектов не найдено.'
+    },
     notes: {
       eyebrow: 'База знаний · Digital Garden',
       title: 'Конспекты курсов',
@@ -282,6 +298,8 @@ export const contentByLang = {
     locale: 'en_US',
     canonicalPath: '/en/',
     altPath: '/',
+    notesPath: '/en/notes/',
+    notesAltPath: '/notes/',
     altLabel: 'RU',
     altAriaLabel: 'Переключиться на русскоязычную версию',
     ogImage: `${SITE_URL}/og-en.png`,
@@ -300,11 +318,11 @@ export const contentByLang = {
     emailLabel: 'Gmail',
     copiedTitle: 'Copied to clipboard!',
     nav: [
-      { id: 'roadmap', label: 'Timeline' },
-      { id: 'notes', label: 'Notes' },
-      { id: 'skills', label: 'Skills' },
-      { id: 'interests', label: 'Interests' },
-      { id: 'telegram', label: 'Blog' }
+      { href: '#roadmap', label: 'Timeline' },
+      { href: '#skills', label: 'Skills' },
+      { href: '#interests', label: 'Interests' },
+      { href: '#telegram', label: 'Blog' },
+      { href: '/en/notes/', label: 'Notes', isPage: true }
     ],
     scrollCueAria: 'Scroll to timeline',
     roadmap: {
@@ -459,6 +477,20 @@ export const contentByLang = {
           projects: []
         }
       ]
+    },
+    notesTeaser: {
+      eyebrow: 'Digital Garden',
+      title: 'MIPT Course Notes',
+      description: 'Full PDF lecture notes on mathematics, ML, and CS live in a dedicated tab.',
+      ctaLabel: 'Open Notes Tab'
+    },
+    notesPage: {
+      metaTitle: 'MIPT Course Notes - Dmitry Ryazhskikh',
+      metaDescription:
+        'Complete PDF lecture and seminar notes on mathematics, machine learning, and computer science from Digital-garden.',
+      backToHomeLabel: 'Back to Home',
+      searchPlaceholder: 'Search by title or topic...',
+      emptyLabel: 'No course notes match the current filter.'
     },
     notes: {
       eyebrow: 'Knowledge Base · Digital Garden',

@@ -108,6 +108,13 @@ body {
   transform: translateY(0) scale(1);
 }
 
+.notes-teaser-section {
+  min-height: auto;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  scroll-snap-align: none;
+}
+
 .hero-section {
   min-height: 100svh;
   justify-content: space-between;

@@ -26,9 +26,49 @@ function formatSize(bytes, lang) {
   return `${kb} ${lang === 'ru' ? 'КБ' : 'KB'}`;
 }
 
+function renderHead({ lang, title, description, canonicalPath, ruPath, enPath, locale, ogImage, jsonLd }) {
+  const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+  return `<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  <meta name="author" content="Dmitry Ryazhskikh">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="${canonicalUrl}">
+  <link rel="alternate" hreflang="ru" href="${SITE_URL}${ruPath}">
+  <link rel="alternate" hreflang="en" href="${SITE_URL}${enPath}">
+  <link rel="alternate" hreflang="x-default" href="${SITE_URL}${ruPath}">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="leg15.com">
+  <meta property="og:locale" content="${locale}">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:url" content="${canonicalUrl}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(title)}">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/styles.css">
+
+  ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
+</head>`;
+}
+
 export function renderPage(copy, notes) {
   const isRu = copy.lang === 'ru';
-  const canonicalUrl = `${SITE_URL}${copy.canonicalPath}`;
   const altUrl = `${SITE_URL}${copy.altPath}`;
 
   const jsonLd = {
@@ -66,12 +106,6 @@ export function renderPage(copy, notes) {
   const safeJsonPayload = JSON.stringify(clientPayload).replaceAll('<', '\\u003c');
   const initialSkills = clientPayload.skills.math;
 
-  const categoryTone = {
-    math: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
-    ml: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
-    cs: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-  };
-
   const interestTone = {
     rose: {
       iconWrap: 'bg-rose-500/10 text-rose-400',
@@ -83,45 +117,21 @@ export function renderPage(copy, notes) {
     }
   };
 
+  const head = renderHead({
+    lang: copy.lang,
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    canonicalPath: copy.canonicalPath,
+    ruPath: '/',
+    enPath: '/en/',
+    locale: copy.locale,
+    ogImage: copy.ogImage,
+    jsonLd
+  });
+
   return `<!DOCTYPE html>
 <html lang="${copy.lang}" class="dark scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${escapeHtml(copy.metaTitle)}</title>
-  <meta name="description" content="${escapeHtml(copy.metaDescription)}">
-  <meta name="author" content="${escapeHtml(copy.name)}">
-  <meta name="robots" content="index, follow">
-
-  <link rel="canonical" href="${canonicalUrl}">
-  <link rel="alternate" hreflang="ru" href="${SITE_URL}/">
-  <link rel="alternate" hreflang="en" href="${SITE_URL}/en/">
-  <link rel="alternate" hreflang="x-default" href="${SITE_URL}/">
-
-  <meta property="og:type" content="profile">
-  <meta property="og:site_name" content="leg15.com">
-  <meta property="og:locale" content="${copy.locale}">
-  <meta property="og:title" content="${escapeHtml(copy.metaTitle)}">
-  <meta property="og:description" content="${escapeHtml(copy.metaDescription)}">
-  <meta property="og:url" content="${canonicalUrl}">
-  <meta property="og:image" content="${copy.ogImage}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${escapeHtml(copy.metaTitle)}">
-  <meta name="twitter:description" content="${escapeHtml(copy.metaDescription)}">
-  <meta name="twitter:image" content="${copy.ogImage}">
-
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="/assets/styles.css">
-
-  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-</head>
+${head}
 <body class="min-h-screen relative text-slate-200 antialiased selection:bg-purple-500/30 selection:text-purple-200">
   <canvas id="supernova-canvas" aria-hidden="true"></canvas>
 
@@ -134,7 +144,13 @@ export function renderPage(copy, notes) {
           <span>www.leg15.com</span>
         </a>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="${copy.notesPath}"
+             class="gemini-button px-3.5 py-2 rounded-xl text-xs font-mono text-emerald-300 hover:text-white inline-flex items-center gap-2">
+            <i class="fa-solid fa-book-open text-emerald-400" aria-hidden="true"></i>
+            <span>${escapeHtml(copy.notes.title)}</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-[10px] text-emerald-300">${notes.length}</span>
+          </a>
           <a href="/cv.pdf" target="_blank" rel="noopener noreferrer"
              class="gemini-button px-3.5 py-2 rounded-xl text-xs font-mono text-purple-200 hover:text-white inline-flex items-center gap-2">
             <i class="fa-regular fa-file-pdf text-rose-400" aria-hidden="true"></i>
@@ -188,7 +204,7 @@ export function renderPage(copy, notes) {
           </div>
         </div>
 
-        <!-- Quick Contacts & CV Cluster -->
+        <!-- Quick Contacts Cluster -->
         <div class="lg:col-span-4 flex flex-col gap-3 justify-center w-full">
           <span class="text-xs font-mono uppercase tracking-widest text-slate-400">
             ${escapeHtml(copy.contactsLabel)}
@@ -228,7 +244,13 @@ export function renderPage(copy, notes) {
       <!-- Bottom Quick Navigation -->
       <div class="space-y-5 pt-4">
         <nav class="quick-jump" aria-label="Section navigation">
-          ${copy.nav.map((item) => `<a href="#${item.id}">${escapeHtml(item.label)}</a>`).join('\n          ')}
+          ${copy.nav
+            .map(
+              (item) => `<a href="${item.href}"><span>${escapeHtml(item.label)}</span>${
+                item.isPage ? '<i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-70" aria-hidden="true"></i>' : ''
+              }</a>`
+            )
+            .join('\n          ')}
         </nav>
 
         <div class="flex justify-center">
@@ -279,79 +301,6 @@ export function renderPage(copy, notes) {
             })
             .join('\n          ')}
         </div>
-      </div>
-    </section>
-
-    <!-- COURSE NOTES (DIGITAL GARDEN) -->
-    <section id="notes" class="landing-section space-y-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div class="space-y-2 max-w-2xl">
-          <div class="text-xs font-mono text-emerald-400 uppercase tracking-widest">
-            ${escapeHtml(copy.notes.eyebrow)}
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-3">
-            <i class="fa-solid fa-book-open text-emerald-400" aria-hidden="true"></i>
-            <span>${escapeHtml(copy.notes.title)}</span>
-          </h2>
-          <p class="text-sm text-slate-400 leading-relaxed">
-            ${escapeHtml(copy.notes.subtitle)}
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="flex flex-wrap gap-1.5 bg-slate-950/60 border border-white/10 p-1.5 rounded-2xl" role="tablist" aria-label="${escapeHtml(copy.notes.title)}">
-            ${copy.notes.categories
-              .map(
-                (cat, idx) => `<button type="button" data-note-filter="${cat.id}" class="note-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-                  idx === 0
-                    ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/25'
-                    : 'text-slate-400 hover:text-white'
-                }">${escapeHtml(cat.label)}</button>`
-              )
-              .join('\n            ')}
-          </div>
-
-          <a href="${DIGITAL_GARDEN_NOTES_URL}" target="_blank" rel="noopener noreferrer"
-             class="gemini-button px-3.5 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white inline-flex items-center gap-2">
-            <i class="fa-brands fa-github" aria-hidden="true"></i>
-            <span>${escapeHtml(copy.notes.repoLinkLabel)}</span>
-          </a>
-        </div>
-      </div>
-
-      <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        ${notes
-          .map((note, idx) => {
-            const title = isRu ? note.titleRu : note.titleEn;
-            const desc = isRu ? note.descRu : note.descEn;
-            const catLabel = copy.notes.categoryNames[note.category] || note.category;
-            const badgeClass = categoryTone[note.category] || categoryTone.math;
-            const pdfHref = `/notes/${note.slug}.pdf`;
-            return `<article class="glass-card reveal-stagger rounded-2xl p-5 flex flex-col justify-between gap-4" data-note-category="${note.category}" style="transition-delay: ${Math.min(idx, 8) * 35}ms">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${badgeClass}">${escapeHtml(catLabel)}</span>
-              <span class="text-[11px] font-mono text-slate-400">PDF · ${escapeHtml(formatSize(note.sizeBytes, copy.lang))}</span>
-            </div>
-            <h3 class="text-base font-bold text-white leading-snug">${escapeHtml(title)}</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(desc)}</p>
-          </div>
-          <div class="flex items-center gap-2 pt-2 border-t border-white/10">
-            <a href="${pdfHref}" target="_blank" rel="noopener noreferrer"
-               class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-purple-500/20 border border-white/10 hover:border-purple-400/40 text-xs font-mono text-slate-200 hover:text-white transition-all">
-              <i class="fa-regular fa-eye text-cyan-400" aria-hidden="true"></i>
-              <span>${escapeHtml(copy.notes.openPdfLabel)}</span>
-            </a>
-            <a href="${pdfHref}" download="${escapeHtml(note.filename)}"
-               class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/40 text-xs font-mono text-slate-200 hover:text-white transition-all"
-               aria-label="${escapeHtml(`${copy.notes.downloadPdfLabel}: ${title}`)}">
-              <i class="fa-solid fa-download text-emerald-400" aria-hidden="true"></i>
-              <span>${escapeHtml(copy.notes.downloadPdfLabel)}</span>
-            </a>
-          </div>
-        </article>`;
-          })
-          .join('\n        ')}
       </div>
     </section>
 
@@ -433,6 +382,30 @@ export function renderPage(copy, notes) {
       </div>
     </section>
 
+    <!-- SUBTLE NOTES TAB HINT -->
+    <section id="notes-hint" class="landing-section notes-teaser-section">
+      <div class="glass-card rounded-2xl px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-emerald-500/20">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/25 text-emerald-300 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+          </div>
+          <div class="space-y-0.5">
+            <div class="text-xs font-mono text-emerald-300/90 uppercase tracking-wider">
+              ${escapeHtml(copy.notesTeaser.eyebrow)} · ${notes.length} PDF
+            </div>
+            <p class="text-sm text-slate-300">
+              <span class="font-semibold text-white">${escapeHtml(copy.notesTeaser.title)}</span> - ${escapeHtml(copy.notesTeaser.description)}
+            </p>
+          </div>
+        </div>
+        <a href="${copy.notesPath}"
+           class="gemini-button px-4 py-2.5 rounded-xl text-xs font-mono text-emerald-200 hover:text-white inline-flex items-center justify-center gap-2 shrink-0 border-emerald-400/30">
+          <span>${escapeHtml(copy.notesTeaser.ctaLabel)}</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
     <!-- TELEGRAM CHANNEL -->
     <section id="telegram" class="landing-section min-h-[54svh]">
       <div class="glass-card rounded-3xl p-8 sm:p-10">
@@ -465,6 +438,7 @@ export function renderPage(copy, notes) {
     <footer class="site-footer text-center py-8 text-xs font-mono text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/5">
       <span>${escapeHtml(copy.footer)}</span>
       <div class="flex items-center gap-4">
+        <a href="${copy.notesPath}" class="hover:text-slate-300 transition-colors">${escapeHtml(copy.notes.title)}</a>
         <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">CV (PDF)</a>
         <a href="${altUrl.replace(SITE_URL, '')}" class="hover:text-slate-300 transition-colors">${copy.altLabel}</a>
         <a href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">GitHub</a>
@@ -492,6 +466,172 @@ export function renderPage(copy, notes) {
       <div class="text-sm font-bold text-white">${escapeHtml(copy.copiedTitle)}</div>
       <div class="text-xs text-slate-400" id="toast-text">${EMAIL}</div>
     </div>
+  </div>
+
+  <script id="site-data" type="application/json">${safeJsonPayload}</script>
+  <script src="/assets/main.js" defer></script>
+</body>
+</html>
+`;
+}
+
+export function renderNotesPage(copy, notes) {
+  const isRu = copy.lang === 'ru';
+  const categoryTone = {
+    math: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+    ml: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+    cs: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+  };
+
+  const head = renderHead({
+    lang: copy.lang,
+    title: copy.notesPage.metaTitle,
+    description: copy.notesPage.metaDescription,
+    canonicalPath: copy.notesPath,
+    ruPath: '/notes/',
+    enPath: '/en/notes/',
+    locale: copy.locale,
+    ogImage: copy.ogImage,
+    jsonLd: null
+  });
+
+  const safeJsonPayload = JSON.stringify({ lang: copy.lang, email: EMAIL }).replaceAll('<', '\\u003c');
+
+  return `<!DOCTYPE html>
+<html lang="${copy.lang}" class="dark scroll-smooth">
+${head}
+<body class="min-h-screen relative text-slate-200 antialiased selection:bg-purple-500/30 selection:text-purple-200">
+  <canvas id="supernova-canvas" aria-hidden="true"></canvas>
+
+  <div class="landing-shell relative z-10 max-w-[1350px] mx-auto min-h-screen flex flex-col justify-between">
+    <div>
+      <!-- Top Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-3 pt-6 pb-8">
+        <div class="flex items-center gap-3">
+          <a href="${copy.canonicalPath}"
+             class="gemini-button px-3.5 py-2 rounded-xl text-xs font-mono text-slate-200 hover:text-white inline-flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left text-purple-400" aria-hidden="true"></i>
+            <span>${escapeHtml(copy.notesPage.backToHomeLabel)}</span>
+          </a>
+          <span class="hidden sm:inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-slate-500">
+            <span>www.leg15.com</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="/cv.pdf" target="_blank" rel="noopener noreferrer"
+             class="gemini-button px-3.5 py-2 rounded-xl text-xs font-mono text-purple-200 hover:text-white inline-flex items-center gap-2">
+            <i class="fa-regular fa-file-pdf text-rose-400" aria-hidden="true"></i>
+            <span>${escapeHtml(copy.cvOpenLabel)}</span>
+          </a>
+          <a href="${copy.notesAltPath}" lang="${isRu ? 'en' : 'ru'}" hreflang="${isRu ? 'en' : 'ru'}"
+             aria-label="${escapeHtml(copy.altAriaLabel)}"
+             class="gemini-button px-3.5 py-2 rounded-xl text-xs font-mono font-semibold text-cyan-300 hover:text-white inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-globe text-xs" aria-hidden="true"></i>
+            <span>${copy.altLabel}</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Notes Main Section -->
+      <main class="space-y-8 pb-16">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div class="space-y-2 max-w-2xl">
+            <div class="text-xs font-mono text-emerald-400 uppercase tracking-widest">
+              ${escapeHtml(copy.notes.eyebrow)} · ${notes.length} PDF
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-3">
+              <i class="fa-solid fa-book-open text-emerald-400" aria-hidden="true"></i>
+              <span>${escapeHtml(copy.notes.title)}</span>
+            </h1>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              ${escapeHtml(copy.notes.subtitle)}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="${DIGITAL_GARDEN_NOTES_URL}" target="_blank" rel="noopener noreferrer"
+               class="gemini-button px-4 py-2.5 rounded-xl text-xs font-mono text-slate-200 hover:text-white inline-flex items-center gap-2">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <span>${escapeHtml(copy.notes.repoLinkLabel)}</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5 bg-slate-950/60 border border-white/10 p-1.5 rounded-2xl w-fit" role="tablist" aria-label="${escapeHtml(copy.notes.title)}">
+            ${copy.notes.categories
+              .map(
+                (cat, idx) => `<button type="button" data-note-filter="${cat.id}" class="note-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                  idx === 0
+                    ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/25'
+                    : 'text-slate-400 hover:text-white'
+                }">${escapeHtml(cat.label)}</button>`
+              )
+              .join('\n            ')}
+          </div>
+
+          <div class="relative w-full sm:w-72">
+            <i class="fa-solid fa-magnifying-glass text-xs text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <input id="notes-search" type="search" autocomplete="off"
+                   placeholder="${escapeHtml(copy.notesPage.searchPlaceholder)}"
+                   aria-label="${escapeHtml(copy.notesPage.searchPlaceholder)}"
+                   class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-950/60 border border-white/10 focus:border-emerald-400/50 focus:outline-none text-xs text-slate-200 placeholder:text-slate-500">
+          </div>
+        </div>
+
+        <!-- Notes Grid -->
+        <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${notes
+            .map((note) => {
+              const title = isRu ? note.titleRu : note.titleEn;
+              const desc = isRu ? note.descRu : note.descEn;
+              const catLabel = copy.notes.categoryNames[note.category] || note.category;
+              const badgeClass = categoryTone[note.category] || categoryTone.math;
+              const pdfHref = `/notes/${note.slug}.pdf`;
+              const searchBlob = `${title} ${desc} ${catLabel}`.toLowerCase();
+              return `<article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4" data-note-category="${note.category}" data-note-search="${escapeHtml(searchBlob)}">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${badgeClass}">${escapeHtml(catLabel)}</span>
+                <span class="text-[11px] font-mono text-slate-400">PDF · ${escapeHtml(formatSize(note.sizeBytes, copy.lang))}</span>
+              </div>
+              <h2 class="text-base font-bold text-white leading-snug">${escapeHtml(title)}</h2>
+              <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(desc)}</p>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-white/10">
+              <a href="${pdfHref}" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-purple-500/20 border border-white/10 hover:border-purple-400/40 text-xs font-mono text-slate-200 hover:text-white transition-all">
+                <i class="fa-regular fa-eye text-cyan-400" aria-hidden="true"></i>
+                <span>${escapeHtml(copy.notes.openPdfLabel)}</span>
+              </a>
+              <a href="${pdfHref}" download="${escapeHtml(note.filename)}"
+                 class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/40 text-xs font-mono text-slate-200 hover:text-white transition-all"
+                 aria-label="${escapeHtml(`${copy.notes.downloadPdfLabel}: ${title}`)}">
+                <i class="fa-solid fa-download text-emerald-400" aria-hidden="true"></i>
+                <span>${escapeHtml(copy.notes.downloadPdfLabel)}</span>
+              </a>
+            </div>
+          </article>`;
+            })
+            .join('\n          ')}
+        </div>
+
+        <p id="notes-empty" class="hidden text-center text-sm text-slate-400 py-8 font-mono">
+          ${escapeHtml(copy.notesPage.emptyLabel)}
+        </p>
+      </main>
+    </div>
+
+    <footer class="site-footer text-center py-8 text-xs font-mono text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/5">
+      <span>${escapeHtml(copy.footer)}</span>
+      <div class="flex items-center gap-4">
+        <a href="${copy.canonicalPath}" class="hover:text-slate-300 transition-colors">${escapeHtml(copy.notesPage.backToHomeLabel)}</a>
+        <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">CV (PDF)</a>
+        <a href="${copy.notesAltPath}" class="hover:text-slate-300 transition-colors">${copy.altLabel}</a>
+      </div>
+    </footer>
   </div>
 
   <script id="site-data" type="application/json">${safeJsonPayload}</script>
