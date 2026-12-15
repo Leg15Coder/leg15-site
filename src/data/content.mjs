@@ -79,7 +79,7 @@ export const contentByLang = {
       events: [
         {
           id: 'm-2026-sber',
-          date: 'Август - Декабрь 2026',
+          date: 'Август - Ноябрь 2026',
           title: 'Стажировка ML Engineer в Сбере',
           description:
             'Стажировка на позиции ML Engineer в Управлении исследований и инноваций Центрального Аппарата Сбера. Работа с LLM, RAG и мультиагентными системами.',
@@ -337,7 +337,7 @@ export const contentByLang = {
       events: [
         {
           id: 'm-2026-sber',
-          date: 'August - December 2026',
+          date: 'August - November 2026',
           title: 'ML Engineer Internship at Sber',
           description:
             'Completed an ML Engineer internship in the Research & Innovation Directorate at Sber Headquarters, working on LLM, RAG, and multi-agent systems.',
