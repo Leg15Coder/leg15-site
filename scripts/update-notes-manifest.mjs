@@ -45,7 +45,7 @@ function inferCategory(filename) {
   if (/(\bмо\b|машинн|нейросет|machine learning|\bml\b|\brl\b|\bllm\b|\bnlp\b|\bcv\b|глубок)/.test(lower)) {
     return 'ml';
   }
-  if (/(алгоритм|структур|синхрониз|многопоточ|формальн|компилятор|сеть|сети|базы данных|операцион|архитектур|python|java|c\+\+|devops|linux)/.test(lower)) {
+  if (/(алгоритм|структур|синхрониз|многопоточ|компилятор|сеть|сети|базы данных|операцион|архитектур|python|java|c\+\+|devops|linux)/.test(lower)) {
     return 'cs';
   }
   return 'math';

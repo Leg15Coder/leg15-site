@@ -156,12 +156,6 @@ ${head}
             <i class="fa-regular fa-file-pdf text-rose-400" aria-hidden="true"></i>
             <span>${escapeHtml(copy.cvOpenLabel)}</span>
           </a>
-          <a href="/cv.pdf" download="${escapeHtml(copy.cvDownloadFilename)}"
-             class="gemini-button px-3.5 py-2 rounded-xl text-xs font-mono text-slate-200 hover:text-white inline-flex items-center gap-2"
-             aria-label="${escapeHtml(copy.cvDownloadLabel)}">
-            <i class="fa-solid fa-download text-cyan-400" aria-hidden="true"></i>
-            <span class="hidden sm:inline">${escapeHtml(copy.cvDownloadLabel)}</span>
-          </a>
           <a href="${copy.altPath}" lang="${isRu ? 'en' : 'ru'}" hreflang="${isRu ? 'en' : 'ru'}"
              aria-label="${escapeHtml(copy.altAriaLabel)}"
              class="gemini-button px-3.5 py-2 rounded-xl text-xs font-mono font-semibold text-cyan-300 hover:text-white inline-flex items-center gap-1.5">
@@ -271,9 +265,7 @@ ${head}
           <i class="fa-solid fa-timeline text-cyan-400" aria-hidden="true"></i>
           <span>${escapeHtml(copy.roadmap.title)}</span>
         </h2>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          ${escapeHtml(copy.roadmap.subtitle)}
-        </p>
+        ${copy.roadmap.subtitle ? `<p class="text-sm text-slate-400 leading-relaxed">\n          ${escapeHtml(copy.roadmap.subtitle)}\n        </p>` : ''}
       </div>
 
       <div id="timeline-scroll-container" class="no-scrollbar cursor-grab active:cursor-grabbing">

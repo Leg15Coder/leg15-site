@@ -48,9 +48,15 @@ test('landing pages stay clean without notes grid and link to dedicated notes ta
     assert.ok(html.includes('hreflang="ru"'), `${label}: missing hreflang ru`);
     assert.ok(html.includes('hreflang="en"'), `${label}: missing hreflang en`);
     assert.ok(html.includes('/cv.pdf'), `${label}: missing CV link`);
+    assert.ok(!html.includes('download="Dmitry_Ryazhskikh_CV.pdf"'), `${label}: must not include download PDF button`);
     assert.ok(!html.includes('id="notes-grid"'), `${label}: landing must not embed full notes grid`);
     assert.ok(html.includes(`href="${notesHref}"`), `${label}: landing must link to ${notesHref}`);
   }
+
+  assert.ok(!ruHtml.includes('От недавней стажировки в Сбере'), 'RU: must not include old roadmap subtitle');
+  assert.ok(!ruHtml.includes('вынесены на отдельную вкладку'), 'RU: must not mention separate tab phrasing');
+  assert.ok(!enHtml.includes('From my recent Sber internship'), 'EN: must not include old roadmap subtitle');
+  assert.ok(!enHtml.includes('live in a dedicated tab'), 'EN: must not mention separate tab phrasing');
 });
 
 test('dedicated notes pages include full notes grid, PDF links, hreflang, and compiled CSS', async () => {
@@ -88,6 +94,8 @@ test('notes catalog has unique PDF entries across Math, ML, and CS', async () =>
   assert.equal(slugs.size, notes.length);
   const categories = new Set(notes.map((n) => n.category));
   assert.deepEqual([...categories].sort(), ['cs', 'math', 'ml']);
+  const formalLang = notes.find((n) => n.slug === 'formal-languages');
+  assert.equal(formalLang?.category, 'math', 'formal-languages must be categorized as math');
 });
 
 test('robots.txt and sitemap.xml have expected URLs', async () => {

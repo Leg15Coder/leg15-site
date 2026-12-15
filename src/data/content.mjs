@@ -70,7 +70,7 @@ export const contentByLang = {
     roadmap: {
       eyebrow: 'Хронология развития',
       title: 'Мой путь',
-      subtitle: 'От недавней стажировки в Сбере и преподавания в МФТИ - к фундаменту и первым проектам. Нажмите на любую карточку, чтобы увидеть детали и проекты.',
+      subtitle: '',
       detailsHint: 'Подробнее',
       projectsLabel: (n) => (n === 1 ? '1 проект' : n < 5 ? `${n} проекта` : `${n} проектов`),
       modalProjectsTitle: 'Проекты и материалы периода',
@@ -223,8 +223,8 @@ export const contentByLang = {
     notesTeaser: {
       eyebrow: 'Digital Garden',
       title: 'Конспекты курсов МФТИ',
-      description: 'Полные PDF-конспекты по математике, ML и CS вынесены на отдельную вкладку.',
-      ctaLabel: 'Открыть вкладку'
+      description: 'Полные PDF-конспекты лекций и семинаров по математике, ML и CS.',
+      ctaLabel: 'Открыть конспекты'
     },
     notesPage: {
       metaTitle: 'Конспекты курсов МФТИ - Дмитрий Ряжских',
@@ -328,7 +328,7 @@ export const contentByLang = {
     roadmap: {
       eyebrow: 'Journey & Milestones',
       title: 'My Path',
-      subtitle: 'From my recent Sber internship and MIPT teaching to academic foundations and early projects. Click any card to view details and repositories.',
+      subtitle: '',
       detailsHint: 'Details',
       projectsLabel: (n) => (n === 1 ? '1 project' : `${n} projects`),
       modalProjectsTitle: 'Projects & Artifacts',
@@ -481,8 +481,8 @@ export const contentByLang = {
     notesTeaser: {
       eyebrow: 'Digital Garden',
       title: 'MIPT Course Notes',
-      description: 'Full PDF lecture notes on mathematics, ML, and CS live in a dedicated tab.',
-      ctaLabel: 'Open Notes Tab'
+      description: 'Full PDF lecture and seminar notes on mathematics, ML, and CS.',
+      ctaLabel: 'Open Notes'
     },
     notesPage: {
       metaTitle: 'MIPT Course Notes - Dmitry Ryazhskikh',

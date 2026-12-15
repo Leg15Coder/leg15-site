@@ -34,7 +34,7 @@
   },
   {
     "slug": "formal-languages",
-    "category": "cs",
+    "category": "math",
     "titleRu": "Теория формальных языков",
     "titleEn": "Formal Languages & Automata Theory",
     "descRu": "Конечные автоматы, регулярные выражения, контекстно-свободные грамматики, машины Тьюринга и разрешимость.",
