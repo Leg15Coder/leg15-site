@@ -29,8 +29,8 @@
     "descRu": "Модели памяти, lock-free структуры данных, примитивы синхронизации и доказательства корректности.",
     "descEn": "Memory models, lock-free data structures, synchronization primitives, and correctness proofs.",
     "filename": "Теория и практика многопоточной синхронизации.pdf",
-    "sizeBytes": 18903604,
-    "sha": "f5ea8db53c9b134b3839ffe8d34be4975e2f0ae6"
+    "sizeBytes": 25979466,
+    "sha": "aabad9a3e07057c451c00f71761e671042251915"
   },
   {
     "slug": "formal-languages",
@@ -51,8 +51,8 @@
     "descRu": "Выпуклая оптимизация, градиентные и субградиентные методы, условия ККТ и двойственность.",
     "descEn": "Convex optimization, gradient and subgradient methods, KKT conditions, and duality.",
     "filename": "Методы оптимизации.pdf",
-    "sizeBytes": 1874821,
-    "sha": "8e89f50ff35cfa3a54c604a0c6440f9078c7ee20"
+    "sizeBytes": 2317771,
+    "sha": "8c19fe36162ce3912183e2b5d161e15166c151ed"
   },
   {
     "slug": "probability-theory",
