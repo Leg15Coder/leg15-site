@@ -72,7 +72,7 @@ test('dedicated notes pages include full notes grid, PDF links, hreflang, and co
     assert.ok(html.includes('href="/assets/styles.css"'), `${label}: missing compiled CSS`);
     assert.ok(html.includes('id="notes-grid"'), `${label}: missing notes grid`);
     assert.ok(html.includes('id="notes-search"'), `${label}: missing search input`);
-    assert.ok(html.includes('/notes/intro-to-ml.pdf'), `${label}: missing notes PDF link`);
+    assert.ok(html.includes('/notes/intro-to-ml.pdf?v='), `${label}: missing versioned notes PDF link`);
     assert.ok(html.includes('hreflang="ru"'), `${label}: missing hreflang ru`);
     assert.ok(html.includes('hreflang="en"'), `${label}: missing hreflang en`);
   }

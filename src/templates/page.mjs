@@ -581,7 +581,8 @@ ${head}
               const desc = isRu ? note.descRu : note.descEn;
               const catLabel = copy.notes.categoryNames[note.category] || note.category;
               const badgeClass = categoryTone[note.category] || categoryTone.math;
-              const pdfHref = `/notes/${note.slug}.pdf`;
+              const versionSuffix = note.sha ? `?v=${note.sha.slice(0, 7)}` : '';
+              const pdfHref = `/notes/${note.slug}.pdf${versionSuffix}`;
               const searchBlob = `${title} ${desc} ${catLabel}`.toLowerCase();
               return `<article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4" data-note-category="${note.category}" data-note-search="${escapeHtml(searchBlob)}">
             <div class="space-y-2.5">
